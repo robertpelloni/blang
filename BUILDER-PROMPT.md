@@ -44,3 +44,44 @@ and their standard libs/commons.
    btk builder prompt: verified facts distinct from claims, tests asserting
    real behaviour, upstream licences load-bearing, commit and push when
    automated checks pass, stop and report on any failure.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja throughout; a host C++ compiler for the LLVM bootstrap;
+Rust (cargo), Go, .NET SDK, JDK, and CPython build prerequisites for the
+front-end references. Expect the LLVM build to be the long pole — build it
+once, cache it, and treat it as infrastructure.
+
+## Build order (against the pinned references)
+1. `langs/llvm-project` first — the IR/opt/codegen backbone everything
+   targets. Build the standard `clang;lld` project set, run its lit tests.
+2. Front-end references, each built standalone at its pin for behavioural
+   comparison: `langs/rust`, `langs/go`, `langs/dotnet-runtime` +
+   `langs/roslyn`, `langs/jdk`, `langs/typescript`, `langs/cpython`,
+   `langs/gcc` (as the C/C++ semantics reference), `langs/boost` (commons
+   seed for the merged standard library).
+3. The blang work itself: front ends onto the common memory model, then
+   the merged commons (the future bobstd) — stdlib pieces only enter once
+   their source library's own tests pass through the blang pipeline.
+
+## Entry points
+LLVM: `cmake -S llvm -B build -G Ninja -DLLVM_ENABLE_PROJECTS="clang;lld"`.
+Each front end keeps its documented in-tree entry (`./src/make.bash` for
+Go, `x.py` for Rust, `build.sh` for the .NET runtime) — used for reference
+builds, not modified.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §6.
+2. LLVM lit suite green on the host before any front-end work is judged.
+3. A hello-world per source language compiled through the common IR and
+   diffed against the reference compiler's output — behavioural parity is
+   the bar, not "it compiled".
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
