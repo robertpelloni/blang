@@ -1,0 +1,30 @@
+[submodule "langs/llvm-project"]
+	path = langs/llvm-project
+	url = https://github.com/llvm/llvm-project.git
+[submodule "langs/gcc"]
+	path = langs/gcc
+	url = https://github.com/gcc-mirror/gcc.git
+[submodule "langs/jdk"]
+	path = langs/jdk
+	url = https://github.com/openjdk/jdk.git
+[submodule "langs/rust"]
+	path = langs/rust
+	url = https://github.com/rust-lang/rust.git
+[submodule "langs/go"]
+	path = langs/go
+	url = https://github.com/golang/go.git
+[submodule "langs/dotnet-runtime"]
+	path = langs/dotnet-runtime
+	url = https://github.com/dotnet/runtime.git
+[submodule "langs/roslyn"]
+	path = langs/roslyn
+	url = https://github.com/dotnet/roslyn.git
+[submodule "langs/typescript"]
+	path = langs/typescript
+	url = https://github.com/microsoft/TypeScript.git
+[submodule "langs/cpython"]
+	path = langs/cpython
+	url = https://github.com/python/cpython.git
+[submodule "langs/boost"]
+	path = langs/boost
+	url = https://github.com/boostorg/boost.git
