@@ -7,6 +7,7 @@
 Layer 2 of BDK. blang's seed design: the C++/Java union — one memory model underneath, per-language front ends, and the merged commons of the languages below as its standard library. It is bobtk's language counterpart: the toolkit is written in and cross-ported through it.
 
 No language merging has been done; the references below are the staged ingredients.
+
 **Build state: PARKED by Robert's standing ruling.** The BDK build is parked — the structure below is intact and held for the build when Robert authorizes it. Parked is not abandoned, and nothing in this repository is under active development.
 
 **Program:** BDK (Bob Development Kit), United Beats Technology Company (United Beats LLC). Layer record: the BDK split registry, held by the BDK hub lane.
